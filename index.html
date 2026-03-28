@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hacker Wallpapers Hub</title>
+<style>
+body {margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#00ff99;display:flex;flex-direction:column;align-items:center;padding:20px;}
+h1{color:#00ff99;margin-bottom:20px;text-align:center;}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;width:100%;max-width:1000px;}
+.card{background:#111827;border-radius:15px;overflow:hidden;text-align:center;box-shadow:0 0 20px #00ff99;transition:transform 0.3s;cursor:pointer;}
+.card:hover{transform:scale(1.05);}
+.card img{width:100%;display:block;}
+button{width:90%;margin:10px 0 20px 0;padding:10px;border-radius:10px;border:none;font-weight:bold;cursor:pointer;background:#00ff99;color:black;}
+button:hover{background:#00cc77;}
+#previewModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);justify-content:center;align-items:center;z-index:1000;}
+#previewModal img{max-width:90%;max-height:90%;border:3px solid #00ff99;border-radius:10px;}
+#previewModal span{position:absolute;top:20px;right:40px;font-size:40px;cursor:pointer;color:#00ff99;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<h1>Hacker Wallpapers Hub</h1>
+<div class="gallery" id="gallery"></div>
+
+<!-- Full screen preview -->
+<div id="previewModal">
+  <span onclick="closeModal()">&times;</span>
+  <img id="previewImage" src="">
+</div>
+
+<script>
+// Wallpapers folder (replace/add your images in /wallpapers folder)
+const wallpapers = [
+  {name:"Hacker1", url:"wallpapers/hacker1.jpg"},
+  {name:"Hacker2", url:"wallpapers/hacker2.jpg"},
+  {name:"Hacker3", url:"wallpapers/hacker3.jpg"}
+];
+
+function displayGallery(){
+  const gallery = document.getElementById('gallery');
+  gallery.innerHTML='';
+  wallpapers.forEach((wp)=>{
+    const card=document.createElement('div'); card.className='card';
+    const img=document.createElement('img'); img.src=wp.url; img.alt=wp.name;
+    const button=document.createElement('button'); button.innerText='Download';
+    button.onclick=(e)=>{e.stopPropagation(); const link=document.createElement('a'); link.href=wp.url; link.download=wp.name.replace(/\s/g,"_")+'.jpg'; link.click();}
+    card.onclick=()=>{document.getElementById('previewImage').src=wp.url; document.getElementById('previewModal').style.display='flex';}
+    card.appendChild(img); card.appendChild(button); gallery.appendChild(card);
+  });
+}
+
+function closeModal(){document.getElementById('previewModal').style.display='none';}
+
+displayGallery();
+</script>
+
+</body>
+</html>
